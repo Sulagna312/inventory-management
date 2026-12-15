@@ -1,6 +1,13 @@
 export default {
   // Navigation
   nav: {
+    reports: 'Reports',
+    mainNavigation: 'Main navigation',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    collapseSidebar: 'Collapse sidebar',
+    expandSidebar: 'Expand sidebar',
+    restocking: 'Restocking',
     overview: 'Overview',
     inventory: 'Inventory',
     orders: 'Orders',
@@ -103,6 +110,18 @@ export default {
 
   // Orders
   orders: {
+    submitted: {
+      title: 'Submitted Orders',
+      empty: 'No restock orders have been submitted yet.',
+      id: 'Order ID',
+      submittedAt: 'Submitted',
+      items: 'Items',
+      totalCost: 'Total Cost',
+      leadTime: 'Lead Time (days)',
+      expectedDelivery: 'Expected Delivery',
+      status: 'Status',
+      failed: 'Failed to load submitted orders'
+    },
     title: 'Orders',
     description: 'View and manage customer orders',
     allOrders: 'All Orders',
@@ -312,6 +331,34 @@ export default {
   },
 
   // Common
+  restocking: {
+    title: 'Restocking',
+    description: 'Choose a budget and place a restock order for items with unmet demand',
+    budget: 'Budget',
+    totalCost: 'Total Cost',
+    remaining: 'Remaining Budget',
+    recommended: 'Recommended Items',
+    sku: 'SKU',
+    name: 'Name',
+    category: 'Category',
+    trend: 'Trend',
+    gap: 'Demand Gap',
+    quantity: 'Qty',
+    unitCost: 'Unit Cost',
+    lineTotal: 'Line Total',
+    leadTime: 'Lead Time (days)',
+    partial: 'Partial',
+    empty: 'No items fit within this budget. Increase the budget to see recommendations.',
+    placeOrder: 'Place Order',
+    submitting: 'Submitting...',
+    placeFailed: 'Failed to place order',
+    loadFailed: 'Failed to load recommendations',
+    confirmTitle: 'Order placed',
+    orderId: 'Order ID',
+    expectedDelivery: 'Expected delivery',
+    viewOrders: 'View in Orders'
+  },
+
   common: {
     loading: 'Loading...',
     error: 'Error',

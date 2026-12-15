@@ -1,6 +1,13 @@
 export default {
   // Navigation
   nav: {
+    reports: 'レポート',
+    mainNavigation: 'メインナビゲーション',
+    openMenu: 'メニューを開く',
+    closeMenu: 'メニューを閉じる',
+    collapseSidebar: 'サイドバーを折りたたむ',
+    expandSidebar: 'サイドバーを展開',
+    restocking: '補充発注',
     overview: '概要',
     inventory: '在庫',
     orders: '注文',
@@ -103,6 +110,18 @@ export default {
 
   // Orders
   orders: {
+    submitted: {
+      title: '送信済み注文',
+      empty: '送信済みの補充注文はまだありません。',
+      id: '注文ID',
+      submittedAt: '送信日',
+      items: '品目数',
+      totalCost: '合計コスト',
+      leadTime: 'リードタイム(日)',
+      expectedDelivery: '納品予定日',
+      status: 'ステータス',
+      failed: '送信済み注文の読み込みに失敗しました'
+    },
     title: '注文',
     description: '顧客注文の表示と管理',
     allOrders: 'すべての注文',
@@ -312,6 +331,34 @@ export default {
   },
 
   // Common
+  restocking: {
+    title: '補充発注',
+    description: '予算を選択し、未充足需要のある品目の補充注文を行います',
+    budget: '予算',
+    totalCost: '合計コスト',
+    remaining: '残り予算',
+    recommended: '推奨品目',
+    sku: 'SKU',
+    name: '名称',
+    category: 'カテゴリ',
+    trend: 'トレンド',
+    gap: '需要ギャップ',
+    quantity: '数量',
+    unitCost: '単価',
+    lineTotal: '行合計',
+    leadTime: 'リードタイム(日)',
+    partial: '一部',
+    empty: 'この予算で購入できる品目はありません。予算を増やしてください。',
+    placeOrder: '注文する',
+    submitting: '送信中...',
+    placeFailed: '注文に失敗しました',
+    loadFailed: '推奨の読み込みに失敗しました',
+    confirmTitle: '注文が完了しました',
+    orderId: '注文ID',
+    expectedDelivery: '納品予定日',
+    viewOrders: '注文を表示'
+  },
+
   common: {
     loading: '読み込み中...',
     error: 'エラー',
