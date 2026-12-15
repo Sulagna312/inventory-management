@@ -42,10 +42,20 @@ cd client
 npm install && npm run dev
 ```
 
+## Commands
+```bash
+./scripts/start.sh            # start both servers (./scripts/stop.sh to stop); API docs at :8001/docs
+cd client && npm run build    # production build (no lint or frontend test setup exists)
+cd tests && uv run pytest -v  # backend tests; run from tests/ (pytest.ini lives there)
+cd tests && uv run pytest backend/test_inventory.py::TestInventoryEndpoints::test_get_all_inventory -v  # single test
+```
+Backend dependencies and the pytest toolchain are declared in `server/pyproject.toml`.
+
 ## Key Patterns
 
 **Filter System**: 4 filters (Time Period, Warehouse, Category, Order Status) apply to all data via query params
 **Data Flow**: Vue filters → `client/src/api.js` → FastAPI → In-memory filtering → Pydantic validation → Computed properties
+**Shared state**: `composables/useFilters.js` holds module-level singleton refs, so every view and `FilterBar` share one filter state; `useI18n.js` + `locales/en.js`/`ja.js` drive translations (add keys to both locales); `useSidebar.js` holds sidebar collapse state
 **Reactivity**: Raw data in refs (`allOrders`, `inventoryItems`), derived data in computed properties
 
 ## API Endpoints
@@ -54,6 +64,9 @@ npm install && npm run dev
 - `GET /api/dashboard/summary` - All filters
 - `GET /api/demand`, `/api/backlog` - No filters
 - `GET /api/spending/*` - Summary, monthly, categories, transactions
+- `GET /api/reports/quarterly`, `/api/reports/monthly-trends` - Reports view
+- `GET /api/restocking/recommendations`, `GET|POST /api/restocking/orders` - Restocking view
+- Note: the client calls `/api/tasks` (`api.js`, `App.vue`) but `server/main.py` does not define it (404 on every page load)
 
 ## Common Issues
 1. Use unique keys in v-for (not `index`) - use `sku`, `month`, etc.
@@ -61,6 +74,9 @@ npm install && npm run dev
 3. Update Pydantic models when changing JSON data structure
 4. Inventory filters don't support month (no time dimension)
 5. Revenue goals: $800K/month single, $9.6M YTD all months
+
+## Code Conventions
+- Always document non-obvious logic changes with comments
 
 ## File Locations
 - Views: `client/src/views/*.vue`
